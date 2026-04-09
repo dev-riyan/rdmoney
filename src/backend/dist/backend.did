@@ -1,0 +1,149 @@
+type WalletId = nat;
+type Wallet = 
+ record {
+   color: opt text;
+   createdAt: Timestamp;
+   currentBalance: int;
+   id: WalletId;
+   initialBalance: int;
+   name: text;
+   walletType: text;
+ };
+type UpdateWalletArgs = 
+ record {
+   color: opt text;
+   id: WalletId;
+   name: text;
+   walletType: text;
+ };
+type UpdateTransactionArgs = 
+ record {
+   amount: int;
+   categoryId: CategoryId;
+   date: Timestamp;
+   id: TransactionId;
+   note: opt text;
+   transactionType: text;
+   walletId: WalletId;
+ };
+type UpdatePreferencesArgs = 
+ record {
+   accentColor: text;
+   currencySymbol: text;
+   darkMode: bool;
+   onboardingComplete: bool;
+ };
+type UpdateCategoryArgs = 
+ record {
+   categoryType: text;
+   color: text;
+   icon: opt text;
+   id: CategoryId;
+   name: text;
+ };
+type TransactionId = nat;
+type TransactionFilter = 
+ record {
+   categoryId: opt CategoryId;
+   fromDate: opt Timestamp;
+   toDate: opt Timestamp;
+   walletId: opt WalletId;
+ };
+type Transaction = 
+ record {
+   amount: int;
+   categoryId: CategoryId;
+   createdAt: Timestamp;
+   date: Timestamp;
+   id: TransactionId;
+   note: opt text;
+   transactionType: text;
+   walletId: WalletId;
+ };
+type Timestamp = int;
+type SetGlobalBudgetArgs = 
+ record {
+   month: MonthKey;
+   monthlyLimit: int;
+ };
+type SetCategoryBudgetArgs = 
+ record {
+   categoryId: CategoryId;
+   month: MonthKey;
+   monthlyLimit: int;
+ };
+type PreferencesView = 
+ record {
+   accentColor: text;
+   currencySymbol: text;
+   darkMode: bool;
+   onboardingComplete: bool;
+ };
+type MonthKey = text;
+type CreateWalletArgs = 
+ record {
+   balance: int;
+   color: opt text;
+   name: text;
+   walletType: text;
+ };
+type CreateTransactionArgs = 
+ record {
+   amount: int;
+   categoryId: CategoryId;
+   date: Timestamp;
+   note: opt text;
+   transactionType: text;
+   walletId: WalletId;
+ };
+type CreateCategoryArgs = 
+ record {
+   categoryType: text;
+   color: text;
+   icon: opt text;
+   name: text;
+ };
+type CategoryId = nat;
+type Category = 
+ record {
+   categoryType: text;
+   color: text;
+   createdAt: Timestamp;
+   icon: opt text;
+   id: CategoryId;
+   name: text;
+ };
+type BudgetId = nat;
+type Budget = 
+ record {
+   categoryId: opt CategoryId;
+   createdAt: Timestamp;
+   id: BudgetId;
+   month: MonthKey;
+   monthlyLimit: int;
+   spent: int;
+ };
+service : {
+  createCategory: (args: CreateCategoryArgs) -> (Category);
+  createTransaction: (args: CreateTransactionArgs) -> (Transaction);
+  createWallet: (args: CreateWalletArgs) -> (Wallet);
+  deleteBudget: (id: BudgetId) -> (bool);
+  deleteCategory: (id: CategoryId) -> (bool);
+  deleteTransaction: (id: TransactionId) -> (bool);
+  deleteWallet: (id: WalletId) -> (variant {
+                                     hasTransactions;
+                                     ok;
+                                   });
+  getBudgetsForMonth: (month: MonthKey) -> (vec Budget) query;
+  getCategories: () -> (vec Category) query;
+  getPreferences: () -> (PreferencesView) query;
+  getTransactions: (filter: opt TransactionFilter) -> (vec Transaction) query;
+  getTransactionsForCurrentMonth: () -> (vec Transaction) query;
+  getWallets: () -> (vec Wallet) query;
+  setCategoryBudget: (args: SetCategoryBudgetArgs) -> (Budget);
+  setGlobalBudget: (args: SetGlobalBudgetArgs) -> (Budget);
+  updateCategory: (args: UpdateCategoryArgs) -> (bool);
+  updatePreferences: (args: UpdatePreferencesArgs) -> ();
+  updateTransaction: (args: UpdateTransactionArgs) -> (bool);
+  updateWallet: (args: UpdateWalletArgs) -> (bool);
+}

@@ -1,0 +1,108 @@
+// Version: 1.0.0
+type BudgetId__932594761 = Nat;
+type BudgetInternal__631797974 =
+  {
+    var categoryId : ?CategoryId__52626993;
+    createdAt : Timestamp__301639476;
+    id : BudgetId__932594761;
+    var month : MonthKey__326875830;
+    var monthlyLimit : Int
+  };
+type CategoryId__52626993 = Nat;
+type CategoryInternal__1027024556 =
+  {
+    var categoryType : Text;
+    var color : Text;
+    createdAt : Timestamp__301639476;
+    var icon : ?Text;
+    id : CategoryId__52626993;
+    var name : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MonthKey__326875830 = Text;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Preferences__353038619 =
+  {
+    var accentColor : Text;
+    var currencySymbol : Text;
+    var darkMode : Bool;
+    var onboardingComplete : Bool
+  };
+type Timestamp__301639476 = Int;
+type TransactionId__486866050 = Nat;
+type TransactionInternal__682262640 =
+  {
+    var amount : Int;
+    var categoryId : CategoryId__52626993;
+    createdAt : Timestamp__301639476;
+    var date : Timestamp__301639476;
+    id : TransactionId__486866050;
+    var note : ?Text;
+    var transactionType : Text;
+    var walletId : WalletId__941704102
+  };
+type WalletId__941704102 = Nat;
+type WalletInternal__756907072 =
+  {
+    var color : ?Text;
+    createdAt : Timestamp__301639476;
+    id : WalletId__941704102;
+    var initialBalance : Int;
+    var name : Text;
+    var walletType : Text
+  };
+actor {
+  stable budgetsMap :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<BudgetInternal__631797974>>;
+      var size : Nat__490723111
+    };
+  stable categoriesMap :
+    {
+      var root :
+        Node__46230540<Principal,
+                        List__415060402<CategoryInternal__1027024556>>;
+      var size : Nat__490723111
+    };
+  stable nextBudgetIdMap :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable nextCategoryIdMap :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable nextTransactionIdMap :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable nextWalletIdMap :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable prefsMap :
+    {
+      var root : Node__46230540<Principal, Preferences__353038619>;
+      var size : Nat__490723111
+    };
+  stable transactionsMap :
+    {
+      var root :
+        Node__46230540<Principal,
+                        List__415060402<TransactionInternal__682262640>>;
+      var size : Nat__490723111
+    };
+  stable walletsMap :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<WalletInternal__756907072>>;
+      var size : Nat__490723111
+    }
+};

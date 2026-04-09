@@ -1,0 +1,27 @@
+{
+  "overview": "RDMoney Pro is a premium personal finance management app focused on privacy-first, offline expense tracking. Track transactions across multiple wallets, set category budgets with visual alerts, and analyze spending habits — all without any bank linking or cloud storage.",
+  "features": [
+    "Multi-wallet support (Cash, Bank, Card, etc.)",
+    "Quick transaction entry for expenses and income",
+    "Custom categories with color-coding",
+    "Monthly budgets with color-coded progress bars",
+    "Interactive pie and bar charts for spending analytics",
+    "Day/Week/Month/Year date range filtering",
+    "CSV export of transactions",
+    "Dark mode and accent color theming",
+    "Currency symbol selection",
+    "Onboarding flow for first-time setup"
+  ],
+  "category": "finance",
+  "tags": [
+    "finance",
+    "expense-tracker",
+    "budget",
+    "wallets",
+    "analytics",
+    "offline",
+    "privacy",
+    "personal-finance"
+  ],
+  "last_updated": "2026-04-09T12:17:00.001Z"
+}
